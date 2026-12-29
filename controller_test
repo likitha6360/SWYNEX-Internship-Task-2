@@ -1,0 +1,107 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001fa87a28bb0 .scope module, "digital_controller_tb" "digital_controller_tb" 2 4;
+ .timescale -9 -12;
+v000001fa87a02ce0_0 .var "enable", 0 0;
+v000001fa87a02d80_0 .var "expected", 0 0;
+v000001fa87a29660_0 .var/i "failed", 31 0;
+v000001fa87a29700_0 .var/i "i", 31 0;
+v000001fa87a297a0_0 .var "input_a", 0 0;
+v000001fa87a334c0_0 .var "input_b", 0 0;
+v000001fa87a33380_0 .var/i "passed", 31 0;
+v000001fa87a33c40_0 .var "reset", 0 0;
+v000001fa87a33560_0 .net "y", 0 0, L_000001fa87a285b0;  1 drivers
+S_000001fa87a28d40 .scope module, "dut" "digital_controller" 2 18, 3 2 0, S_000001fa87a28bb0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "reset";
+    .port_info 1 /INPUT 1 "enable";
+    .port_info 2 /INPUT 1 "input_a";
+    .port_info 3 /INPUT 1 "input_b";
+    .port_info 4 /OUTPUT 1 "y";
+L_000001fa87a28540 .functor NOT 1, v000001fa87a33c40_0, C4<0>, C4<0>, C4<0>;
+L_000001fa87a28700 .functor AND 1, L_000001fa87a28540, v000001fa87a02ce0_0, C4<1>, C4<1>;
+L_000001fa87a28690 .functor AND 1, L_000001fa87a28700, v000001fa87a297a0_0, C4<1>, C4<1>;
+L_000001fa87a285b0 .functor AND 1, L_000001fa87a28690, v000001fa87a334c0_0, C4<1>, C4<1>;
+v000001fa87a03220_0 .net *"_ivl_0", 0 0, L_000001fa87a28540;  1 drivers
+v000001fa87a28ed0_0 .net *"_ivl_2", 0 0, L_000001fa87a28700;  1 drivers
+v000001fa879aaeb0_0 .net *"_ivl_4", 0 0, L_000001fa87a28690;  1 drivers
+v000001fa87a029c0_0 .net "enable", 0 0, v000001fa87a02ce0_0;  1 drivers
+v000001fa87a02a60_0 .net "input_a", 0 0, v000001fa87a297a0_0;  1 drivers
+v000001fa87a02b00_0 .net "input_b", 0 0, v000001fa87a334c0_0;  1 drivers
+v000001fa87a02ba0_0 .net "reset", 0 0, v000001fa87a33c40_0;  1 drivers
+v000001fa87a02c40_0 .net "y", 0 0, L_000001fa87a285b0;  alias, 1 drivers
+    .scope S_000001fa87a28bb0;
+T_0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001fa87a33380_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001fa87a29660_0, 0, 32;
+    %vpi_call 2 30 "$display", "======================================" {0 0 0};
+    %vpi_call 2 31 "$display", " DIGITAL CONTROLLER TESTBENCH" {0 0 0};
+    %vpi_call 2 32 "$display", "======================================" {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001fa87a29700_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v000001fa87a29700_0;
+    %cmpi/s 16, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %load/vec4 v000001fa87a29700_0;
+    %parti/s 4, 0, 2;
+    %split/vec4 1;
+    %store/vec4 v000001fa87a334c0_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001fa87a297a0_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001fa87a02ce0_0, 0, 1;
+    %store/vec4 v000001fa87a33c40_0, 0, 1;
+    %delay 10000, 0;
+    %load/vec4 v000001fa87a33c40_0;
+    %inv;
+    %load/vec4 v000001fa87a02ce0_0;
+    %and;
+    %load/vec4 v000001fa87a297a0_0;
+    %and;
+    %load/vec4 v000001fa87a334c0_0;
+    %and;
+    %store/vec4 v000001fa87a02d80_0, 0, 1;
+    %load/vec4 v000001fa87a33560_0;
+    %load/vec4 v000001fa87a02d80_0;
+    %cmp/e;
+    %jmp/0xz  T_0.2, 6;
+    %vpi_call 2 43 "$display", "PASS: reset=%b enable=%b A=%b B=%b Y=%b", v000001fa87a33c40_0, v000001fa87a02ce0_0, v000001fa87a297a0_0, v000001fa87a334c0_0, v000001fa87a33560_0 {0 0 0};
+    %load/vec4 v000001fa87a33380_0;
+    %addi 1, 0, 32;
+    %store/vec4 v000001fa87a33380_0, 0, 32;
+    %jmp T_0.3;
+T_0.2 ;
+    %vpi_call 2 48 "$display", "FAIL: reset=%b enable=%b A=%b B=%b Y=%b Expected=%b", v000001fa87a33c40_0, v000001fa87a02ce0_0, v000001fa87a297a0_0, v000001fa87a334c0_0, v000001fa87a33560_0, v000001fa87a02d80_0 {0 0 0};
+    %load/vec4 v000001fa87a29660_0;
+    %addi 1, 0, 32;
+    %store/vec4 v000001fa87a29660_0, 0, 32;
+T_0.3 ;
+    %load/vec4 v000001fa87a29700_0;
+    %addi 1, 0, 32;
+    %store/vec4 v000001fa87a29700_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %vpi_call 2 54 "$display", "--------------------------------------" {0 0 0};
+    %vpi_call 2 55 "$display", "Total tests : 16" {0 0 0};
+    %vpi_call 2 56 "$display", "Passed      : %0d", v000001fa87a33380_0 {0 0 0};
+    %vpi_call 2 57 "$display", "Failed      : %0d", v000001fa87a29660_0 {0 0 0};
+    %vpi_call 2 58 "$display", "--------------------------------------" {0 0 0};
+    %vpi_call 2 60 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "testbench\digital_controller_tb.v";
+    "src\digital_controller.v";

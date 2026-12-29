@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input - T08,Output 1 and valid CSV,Output 1 and 16 rows validated,PASS,03_normal_input_validation.png
+T02,Missing or empty input,Reject empty CSV,Rejected: CSV file is empty,PASS,04_empty_input_validation.png
+T03,Constraint violation - input_a=2,Reject non-binary value,Rejected: Invalid binary value 2 in input_a row 2,PASS,05_constraint_violation_validation.png
